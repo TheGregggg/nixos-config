@@ -17,6 +17,7 @@ in {
       description = "Path to the wallpaper";
       default = "BOTTOM";
     };
+    tiling-shell.enable = mkEnableOption "Enable tiling-shell extension";
   };
 
   config = lib.mkIf cfg.enable {
@@ -52,8 +53,8 @@ in {
       #rounded-window-corners-reborn
       dash-to-dock
       appindicator
-      tiling-shell
-    ];
+    ] ++
+      (if cfg.tiling-shell.enable then [tiling-shell] else []);
 
     # fixes some weird issues with file chooser on some apps
     environment.sessionVariables.XDG_DATA_DIRS = ["${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"];
@@ -99,8 +100,8 @@ in {
               #rounded-window-corners-reborn.extensionUuid
               dash-to-dock.extensionUuid
               appindicator.extensionUuid
-              tiling-shell.extensionUuid
-            ];
+            ] ++
+      (if cfg.tiling-shell.enable then [tiling-shell.extensionUuid] else []);
           };
 
           #  vitals extensions settings
