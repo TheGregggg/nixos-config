@@ -10,6 +10,7 @@
     # logseq
     reaper
     prismlauncher
+    jellyfin-desktop
   ];
 
   programs.bash.shellAliases.rebootwindob = "systemctl reboot --boot-loader-entry=windows_10.conf";
