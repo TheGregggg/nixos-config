@@ -17,6 +17,8 @@
 
     prismlauncher
 
+    spirv-tools # cyberpunk 2077 shader fix
+
     feishin
 
     cemu
