@@ -68,4 +68,11 @@
     "Comodo AAA Services root"
     "emSign ECC Root CA - G3"
   ];
+
+  networking.nameservers = [
+    "86.54.11.1"
+    "86.54.11.201"
+    "2a13:1001::86:54:11:1"
+    "2a13:1001::86:54:11:201"
+  ];
 }
