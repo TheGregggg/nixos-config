@@ -4,6 +4,7 @@
     ../../home/programs/maker.nix
     ../../home/programs/gaming.nix
     ../../home/programs/switch.nix
+    ../../home/programs/obsidian.nix
   ];
 
   home.packages = with pkgs; [
