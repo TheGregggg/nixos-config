@@ -53,6 +53,10 @@
     powerOnBoot = false;
   };
 
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="190e", TEST=="power/control", ATTR{power/control}="on"
+  '';
+
   environment.sessionVariables = {
     QT_QPA_PLATFORM = "xcb";
   };
