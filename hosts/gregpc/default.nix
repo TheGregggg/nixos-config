@@ -66,6 +66,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+  };
+
   #ncfg.services.numlock-on-tty.enable = true;
 
   # This value determines the NixOS release from which the default
